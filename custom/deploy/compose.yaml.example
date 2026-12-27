@@ -1,0 +1,85 @@
+name: newapi-gw
+x-shared: &base
+  restart: unless-stopped
+  pull_policy: never
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+  security_opt:
+    - no-new-privileges:true
+  pids_limit: 180
+services:
+  db:
+    <<: *base
+    image: postgres@sha256:84962f84a57fd2e6333de040999ad81cb6497e10bbf428579955fec06c5db325
+    cpus: 1.0
+    mem_limit: 1g
+    command: ["postgres","-c","max_connections=60","-c","shared_buffers=128MB","-c","log_statement=none"]
+    environment:
+      POSTGRES_DB: newapi
+      POSTGRES_USER: newapi
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      TZ: Asia/Shanghai
+    volumes:
+      - ./pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U newapi -d newapi"]
+      interval: 6s
+      timeout: 4s
+      retries: 15
+  cache:
+    <<: *base
+    image: redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+    mem_limit: 256m
+    cpus: 0.5
+    environment:
+      REDISCLI_AUTH: ${RD_PASSWORD}
+    command: ["sh","-ec","exec redis-server --save '' --appendonly no --maxmemory 128mb --maxmemory-policy allkeys-lru --requirepass \"$$REDISCLI_AUTH\""]
+    user: redis
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 8
+  app:
+    <<: *base
+    image: calciumion/new-api@sha256:23e75ce025da34f2cbb9e5f232fb5ee8db511e01d9ccc600771cf9e2e53cec3f
+    mem_limit: 1536m
+    cpus: 2.0
+    user: "10243:10243"
+    cap_drop: ["ALL"]
+    ports:
+      - "127.0.0.1:13000:3000"
+    extra_hosts:
+      - "vllm.localhost.internal:host-gateway"
+    volumes:
+      - ./appdata:/data
+    environment:
+      TZ: Asia/Shanghai
+      SQL_DSN: postgresql://newapi:${PG_PASSWORD}@db:5432/newapi?sslmode=disable
+      SQL_MAX_OPEN_CONNS: "30"
+      SQL_MAX_IDLE_CONNS: "5"
+      REDIS_CONN_STRING: redis://:${RD_PASSWORD}@cache:6379/0
+      SESSION_SECRET: ${SESSION_SECRET}
+      CRYPTO_SECRET: ${CRYPTO_SECRET}
+      GOMAXPROCS: "2"
+      GOMEMLIMIT: 1024MiB
+      CRITICAL_RATE_LIMIT_ENABLE: "true"
+      CRITICAL_RATE_LIMIT: "240"
+      CRITICAL_RATE_LIMIT_DURATION: "60"
+      GLOBAL_API_RATE_LIMIT_ENABLE: "true"
+      GLOBAL_API_RATE_LIMIT: "900"
+      GLOBAL_API_RATE_LIMIT_DURATION: "180"
+      GLOBAL_WEB_RATE_LIMIT_ENABLE: "true"
+      GLOBAL_WEB_RATE_LIMIT: "240"
+      GLOBAL_WEB_RATE_LIMIT_DURATION: "180"
+      DEBUG: "false"
+      ERROR_LOG_ENABLED: "false"
+      MEMORY_CACHE_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      cache:
+        condition: service_healthy

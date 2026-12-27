@@ -1,0 +1,45 @@
+[Unit]
+Description=New API password sign-in rate limiter (private socket)
+After=network.target newapi-link.service
+Before=newapi-edge.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/sbin/newapi-auth-guard
+DynamicUser=yes
+User=newapi-auth-guard
+Group=newapi-edge
+RuntimeDirectory=newapi-auth-guard
+RuntimeDirectoryMode=0750
+UMask=0077
+Environment=GOMAXPROCS=1
+Environment=GOMEMLIMIT=13MiB
+Environment=GOTRACEBACK=none
+Restart=on-failure
+RestartSec=2s
+TimeoutStopSec=20s
+TasksMax=14
+MemoryMax=24M
+CPUQuota=35%
+LimitNOFILE=160
+LimitCORE=0
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+InaccessiblePaths=/etc/newapi-edge
+
+[Install]
+WantedBy=multi-user.target

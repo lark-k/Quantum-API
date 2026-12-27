@@ -1,0 +1,499 @@
+{
+  "currency": "CNY",
+  "USDExchangeRate": 7.3,
+  "QuotaPerUnit": 500000,
+  "descriptions": {
+    "default": "精选模型 · 6 款 · 推荐使用",
+    "local": "本地模型 · 2 款 · 经济实惠",
+    "openai": "OpenAI 通用模型 · 8 款",
+    "all": "全部通用模型 · 10 款",
+    "medical": "医疗专用模型 · 7 款",
+    "internal": "内部专享 · 17 款"
+  },
+  "options": {
+    "GroupRatio": {
+      "default": 1,
+      "local": 1,
+      "openai": 1,
+      "all": 1,
+      "medical": 1,
+      "internal": 1
+    },
+    "UserUsableGroups": {
+      "default": "精选模型 · 6 款 · 推荐使用",
+      "local": "本地模型 · 2 款 · 经济实惠",
+      "openai": "OpenAI 通用模型 · 8 款",
+      "all": "全部通用模型 · 10 款"
+    },
+    "group_ratio_setting.group_special_usable_group": {
+      "internal": {
+        "+:medical": "医疗专用模型 · 7 款",
+        "+:internal": "内部专享 · 17 款"
+      },
+      "medical": {
+        "+:medical": "医疗专用模型 · 7 款"
+      }
+    }
+  },
+  "order": [
+    "Qwen4-35B-A3B-FP8",
+    "gpt-6.3-astra",
+    "Qwen4-35B-A3B-Q4_K_M",
+    "gpt-6.2-sol",
+    "gpt-6.1-terra",
+    "gpt-6-luna",
+    "gpt-6.2-astra",
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-6-sol",
+    "gpt-6.3-astra-healthcare",
+    "gpt-6.2-astra-healthcare",
+    "gpt-6.2-sol-healthcare",
+    "gpt-6.1-sol-healthcare",
+    "gpt-6.1-terra-healthcare",
+    "gpt-6-astra-healthcare",
+    "gpt-6-luna-healthcare"
+  ],
+  "channels": [
+    {
+      "name": "LOCAL-5090-FP8",
+      "models": [
+        "Qwen4-35B-A3B-FP8"
+      ],
+      "groups": [
+        "default",
+        "local",
+        "all",
+        "internal"
+      ]
+    },
+    {
+      "name": "LOCAL-P40-01-Q4",
+      "models": [
+        "Qwen4-35B-A3B-Q4_K_M"
+      ],
+      "groups": [
+        "default",
+        "local",
+        "all",
+        "internal"
+      ]
+    },
+    {
+      "name": "LOCAL-P40-02-Q4",
+      "models": [
+        "Qwen4-35B-A3B-Q4_K_M"
+      ],
+      "groups": [
+        "default",
+        "local",
+        "all",
+        "internal"
+      ]
+    },
+    {
+      "name": "OPENAI-CORE",
+      "models": [
+        "gpt-6.3-astra",
+        "gpt-6.2-sol",
+        "gpt-6.1-terra",
+        "gpt-6-luna"
+      ],
+      "groups": [
+        "default",
+        "openai",
+        "all",
+        "internal"
+      ]
+    },
+    {
+      "name": "OPENAI-LEGACY",
+      "models": [
+        "gpt-6.2-astra",
+        "gpt-6.1-sol",
+        "gpt-6-astra",
+        "gpt-6-sol"
+      ],
+      "groups": [
+        "openai",
+        "all",
+        "internal"
+      ]
+    },
+    {
+      "name": "OPENAI-MEDICAL",
+      "models": [
+        "gpt-6.3-astra-healthcare",
+        "gpt-6.2-astra-healthcare",
+        "gpt-6.2-sol-healthcare",
+        "gpt-6.1-sol-healthcare",
+        "gpt-6.1-terra-healthcare",
+        "gpt-6-astra-healthcare",
+        "gpt-6-luna-healthcare"
+      ],
+      "groups": [
+        "medical",
+        "internal"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "model_name": "Qwen4-35B-A3B-FP8",
+      "description": "本地部署的 35B FP8 模型，适合代码编写、文档分析和多轮问答。支持工具调用，可用于需要连续读写文件和执行测试的编程任务。",
+      "tags": "平台推荐,本地部署",
+      "vendor_id": 1,
+      "quota_type": 0,
+      "model_ratio": 0.0547945205479452,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "default",
+        "local",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "gpt-6.3-astra",
+      "description": "面向高难度项目的旗舰推理模型，适合大型代码库重构、复杂故障排查，以及需要综合多份材料并验证结论的分析任务。",
+      "tags": "旗舰模型,深度推理",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "default",
+        "openai",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "Qwen4-35B-A3B-Q4_K_M",
+      "description": "本地部署的 35B 四位量化模型，适合日常问答、批量摘要、信息提取和简单脚本编写。支持工具调用，适合注重成本的高频任务。",
+      "tags": "经济实惠,本地部署",
+      "vendor_id": 1,
+      "quota_type": 0,
+      "model_ratio": 0.0273972602739726,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 6,
+      "enable_groups": [
+        "default",
+        "local",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ]
+    },
+    {
+      "model_name": "gpt-6.2-sol",
+      "description": "适合日常开发和持续运行的智能体任务，可用于实现功能、补充测试、处理代码审查意见和自动化工作流。",
+      "tags": "编程推荐",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "default",
+        "openai",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6.1-terra",
+      "description": "兼顾响应速度与表达质量，适合解读图表和界面截图、整理会议纪要、撰写邮件与润色文稿。",
+      "tags": "综合均衡",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "default",
+        "openai",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 1 + c * 5 + cr * 0.05 + cc * 1.25 + cc12h * 2.5) : tier(\"long_context\", p * 2 + c * 7.5 + cr * 0.1 + cc * 2.5 + cc12h * 5)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6-luna",
+      "description": "面向高频、目标明确的轻量任务，适合批量分类、提取表单字段、改写短文和生成简短摘要。",
+      "tags": "轻量快速",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "default",
+        "openai",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125 + cc12h * 0.25) : tier(\"long_context\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25 + cc12h * 0.5)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6.2-astra",
+      "description": "适合同时涉及代码、界面和文档的复杂任务，例如根据界面截图分析问题、修改实现并同步更新技术文档。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "openai",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6.1-sol",
+      "description": "兼顾复杂推理与调用成本，适合跨文件排查问题、比较技术方案和审查代码改动。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "openai",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6-astra",
+      "description": "面向复杂编程与专业分析的推理模型，适合梳理系统依赖、定位疑难故障和评估架构方案。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "openai",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 10 + c * 50 + cr * 1 + cc * 12.5 + cc12h * 25) : tier(\"long_context\", p * 20 + c * 75 + cr * 2 + cc * 25 + cc12h * 50)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6-sol",
+      "description": "面向编程和多步骤工具调用，适合阅读代码、拆解开发任务，并根据测试结果迭代修改。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "openai",
+        "all",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.4 + cc * 5 + cc12h * 10)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6.3-astra-healthcare",
+      "description": "医疗专用版，适合综合多篇医学研究，比较证据差异、识别争议并整理待验证的问题。结果须由专业人员复核，不能替代诊疗。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "medical",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6.2-astra-healthcare",
+      "description": "医疗专用版，适合交叉核对医学文档中的表格、正文和引用，标记数据不一致之处。结果须由专业人员复核，不能替代诊疗。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "medical",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
+      "pricing_version": "5a90f2b86c08bd983a9a2e6d66c255f4eaef9c4bc934386d2b6ae84ef0ff1f1f",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6.2-sol-healthcare",
+      "description": "医疗专用版，适合多步骤医学资料处理，例如提取研究数据、核对字段并汇总待复核条目。结果须由专业人员复核，不能替代诊疗。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "medical",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6.1-sol-healthcare",
+      "description": "医疗专用版，适合整理医学文献，按研究对象、方法和结论生成对照表。结果须由专业人员复核，不能替代诊疗。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "medical",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6.1-terra-healthcare",
+      "description": "医疗专用版，适合将医学术语改写为通俗表达，起草健康科普材料和就诊须知。结果须由专业人员复核，不能替代诊疗。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "medical",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 1 + c * 5 + cr * 0.05 + cc * 1.25 + cc12h * 2.5) : tier(\"long_context\", p * 2 + c * 7.5 + cr * 0.1 + cc * 2.5 + cc12h * 5)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6-astra-healthcare",
+      "description": "医疗专用版，适合梳理复杂医学研究中的论证过程，归纳证据与研究局限。结果须由专业人员复核，不能替代诊疗。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "medical",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 10 + c * 50 + cr * 1) : tier(\"long_context\", p * 20 + c * 75 + cr * 2)",
+      "ordinary_pricing": true
+    },
+    {
+      "model_name": "gpt-6-luna-healthcare",
+      "description": "医疗专用版，适合批量整理医学文献标题、提取关键词和归类常见问题。结果须由专业人员复核，不能替代诊疗。",
+      "vendor_id": 2,
+      "quota_type": 0,
+      "model_ratio": 37.5,
+      "model_price": 0,
+      "owner_by": "",
+      "completion_ratio": 2,
+      "enable_groups": [
+        "medical",
+        "internal"
+      ],
+      "supported_endpoint_types": [
+        "openai"
+      ],
+      "billing_mode": "tiered_expr",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125 + cc12h * 0.25) : tier(\"long_context\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25 + cc12h * 0.5)",
+      "ordinary_pricing": true
+    }
+  ]
+}

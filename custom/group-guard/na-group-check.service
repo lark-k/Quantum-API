@@ -1,0 +1,20 @@
+[Unit]
+Description=Validate New API key group selection
+After=docker.service
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/na-group-check
+Environment=PYTHONPATH=/opt/na-receipts/libs
+ExecStart=/usr/bin/python3 -m gunicorn --no-control-socket --workers 1 --threads 4 --bind 127.0.0.1:13002 --timeout 30 guard:app
+Restart=on-failure
+RestartSec=5
+ProtectSystem=strict
+PrivateTmp=true
+PrivateDevices=true
+ProtectHome=true
+NoNewPrivileges=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+LimitCORE=0
+[Install]
+WantedBy=multi-user.target

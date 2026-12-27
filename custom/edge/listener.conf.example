@@ -1,0 +1,186 @@
+limit_req_zone $binary_remote_addr zone=na_receipt:1m rate=4r/s;
+map $http_upgrade $newapi_conn { default upgrade; '' ''; }
+# Independent address-based limits. X-Real-IP and X-Forwarded-For are replaced
+# by this edge. Never key on an address, username or user ID from client headers.
+limit_req_zone $binary_remote_addr zone=nat_signin:1m rate=30r/m;
+limit_req_zone $server_name zone=nat_signin_total:1m rate=8r/s;
+limit_req_zone $binary_remote_addr zone=nat_refresh:1m rate=90r/m;
+limit_req_zone $binary_remote_addr zone=nat_logout:1m rate=30r/m;
+limit_req_zone $binary_remote_addr zone=nat_register:1m rate=3r/m;
+limit_req_zone $binary_remote_addr zone=nat_recovery:1m rate=1r/m;
+limit_req_zone $binary_remote_addr zone=nat_challenge:1m rate=2r/m;
+limit_req_zone $binary_remote_addr zone=nat_passkey:1m rate=6r/m;
+
+map "$request_method:$uri" $newapi_redeem_ip {
+ default "";
+ ~^POST:/api/user/topup/?$ $binary_remote_addr;
+}
+limit_req_zone $newapi_redeem_ip zone=nat_redeem:1m rate=6r/m;
+
+# Other sensitive operations keep their own small budgets. No GET of wallet,
+# dashboard, user profile or standard usage logs is charged against these.
+map "$request_method:$uri" $newapi_protected_key {
+ default "";
+ ~^POST:/api/verify/?$ "verify:$binary_remote_addr";
+ ~^POST:/api/user/(2fa|passkey)/(setup|enable|disable|backup_codes|register|verify)(/|$) "factor:$binary_remote_addr";
+ ~^(POST|PATCH|DELETE):/api/user/access_tokens(/|$) "access:$binary_remote_addr";
+ ~^(PUT|DELETE):/api/user/self/?$ "account:$binary_remote_addr";
+ ~^POST:/api/user/aff_transfer/?$ "transfer:$binary_remote_addr";
+ ~^POST:/api/(user|subscription)/([a-z_-]+/)?pay/?$ "pay:$binary_remote_addr";
+ ~^POST:/api/(token|channel)/[^/]+/(key|keys)/?$ "keys:$binary_remote_addr";
+ ~^(POST|GET):/api/oauth(/|$) "oauth:$binary_remote_addr";
+ ~^GET:/api/(usage/token|log/token|ratio_config)/?$ "usage:$binary_remote_addr";
+}
+limit_req_zone $newapi_protected_key zone=nat_sensitive:1m rate=1r/m;
+map $uri $newapi_retry {
+ default 60;
+ ~^/api/user/login/?$ 2;
+ ~^/api/user/auth/refresh/?$ 1;
+ ~^/api/user/auth/logout/?$ 2;
+ ~^/api/user/register/?$ 20;
+ ~^/api/user/login/(2fa|verify)/?$ 30;
+ ~^/api/user/(login/passkey|passkey/login)/ 10;
+ ~^/api/user/topup/?$ 10;
+ ~^/(v1/|v1beta/|pg/|api/playground/) 2;
+}
+limit_conn_zone $binary_remote_addr zone=newapi_chat:1m;
+server {
+ listen 80;
+ server_name 192.0.2.10;
+ location ^~ /.well-known/acme-challenge/ { root /etc/newapi-edge/acme; default_type text/plain; }
+ location / {
+  if ($request_method !~ ^(GET|HEAD)$) { return 403; }
+  return 308 https://192.0.2.10$uri;
+ }
+}
+server {
+ listen 443 ssl http2;
+ server_name 192.0.2.10;
+ if ($host != 192.0.2.10) { return 421; }
+ add_header X-Content-Type-Options nosniff always;
+ add_header Referrer-Policy no-referrer always;
+ add_header X-Frame-Options SAMEORIGIN always;
+ limit_req_status 429;
+ limit_conn_status 429;
+ proxy_http_version 1.1;
+ proxy_set_header Host 192.0.2.10;
+ proxy_set_header X-Real-IP $remote_addr;
+ proxy_set_header X-Forwarded-For $remote_addr;
+ proxy_set_header X-Forwarded-Proto https;
+ proxy_set_header X-Forwarded-Host 192.0.2.10;
+ proxy_set_header X-Forwarded-Port 443;
+ proxy_set_header Forwarded "";
+ proxy_set_header CF-Connecting-IP "";
+ proxy_set_header True-Client-IP "";
+ proxy_set_header Upgrade $http_upgrade;
+ proxy_set_header Connection $newapi_conn;
+ proxy_buffering off;
+ proxy_cache off;
+ proxy_read_timeout 600s;
+ proxy_send_timeout 600s;
+ proxy_connect_timeout 7s;
+ proxy_next_upstream off;
+ location = /api/setup {
+  limit_except GET { deny all; }
+  proxy_pass http://127.0.0.1:13000;
+ }
+ # Only the password sign-in POST crosses the dedicated private listener.
+ location = /api/user/login {
+  client_max_body_size 32k;
+  client_body_buffer_size 32k;
+  limit_req zone=nat_signin burst=29 nodelay;
+  limit_req zone=nat_signin_total burst=48 delay=5;
+  proxy_read_timeout 25s;
+  proxy_pass http://unix:/run/newapi-auth-guard/login.sock:/api/user/login;
+ }
+ location = /api/user/login/ {
+  return 308 https://192.0.2.10/api/user/login$is_args$args;
+ }
+ location ~ ^/api/user/auth/refresh/?$ {
+  limit_req zone=nat_refresh burst=59 nodelay;
+  proxy_pass http://127.0.0.1:13000;
+ }
+ location ~ ^/api/user/auth/logout/?$ {
+  limit_req zone=nat_logout burst=29 nodelay;
+  proxy_pass http://127.0.0.1:13000;
+ }
+ location ~ ^/api/user/register/?$ {
+  limit_req zone=nat_register burst=5 nodelay;
+  proxy_pass http://127.0.0.1:13000;
+ }
+ location ~ ^/api/(user/(reset|forgot)|reset_password|verification)(/|$) {
+  limit_req zone=nat_recovery burst=3 nodelay;
+  proxy_pass http://127.0.0.1:13000;
+ }
+ location ~ ^/api/user/login/(2fa|verify)/?$ {
+  limit_req zone=nat_challenge burst=5 nodelay;
+  proxy_pass http://127.0.0.1:13000;
+ }
+ location ~ ^/api/user/(login/passkey|passkey/login)/(begin|finish)/?$ {
+  limit_req zone=nat_passkey burst=9 nodelay;
+  proxy_pass http://127.0.0.1:13000;
+ }
+ location ~ ^/api/user/topup/?$ {
+  limit_req zone=nat_redeem burst=9 nodelay;
+  proxy_pass http://127.0.0.1:13000;
+ }
+ error_page 429 = @newapi_limited;
+ location @newapi_limited {
+  internal;
+  default_type application/json;
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy no-referrer always;
+  add_header X-Frame-Options SAMEORIGIN always;
+  add_header Cache-Control no-store always;
+  add_header Retry-After $newapi_retry always;
+  return 429 '{"success":false,"message":"请求过于频繁，请在 $newapi_retry 秒后重试"}';
+ }
+ location ~ ^/(v1/|v1beta/|pg/|api/playground/) {
+  limit_conn newapi_chat 5;
+  client_max_body_size 4m;
+  proxy_pass http://127.0.0.1:13000;
+ }
+ location ^~ /static/ {proxy_pass http://127.0.0.1:13000;}
+ location = /receipts/api {
+  limit_except POST {deny all;}
+  client_max_body_size 3m;
+  limit_req zone=na_receipt burst=32 nodelay;
+  proxy_read_timeout 24s;
+  proxy_pass http://127.0.0.1:13001/receipts/api;
+ }
+ location ~ ^/api/token/?$ {
+  limit_req zone=nat_sensitive burst=5 nodelay;
+  set $group_port 13000;
+  if ($request_method ~ ^(POST|PUT)$) { set $group_port 13002; }
+  proxy_pass http://127.0.0.1:$group_port;
+ }
+ location = /group-options.js {
+  alias /etc/newapi-edge/groups-67ed8bbe80ff.js;
+  default_type application/javascript;
+  expires -1;
+ }
+ location = /receipts/ui.js {
+  alias /etc/newapi-edge/receipt-f261c37b283f.js;
+  default_type application/javascript;
+  expires -1;
+ }
+ location ^~ /receipts/ { return 404; }
+ location / {
+  limit_req zone=nat_sensitive burst=5 nodelay;
+ proxy_set_header Host 192.0.2.10;
+ proxy_set_header X-Real-IP $remote_addr;
+ proxy_set_header X-Forwarded-For $remote_addr;
+ proxy_set_header X-Forwarded-Proto https;
+ proxy_set_header X-Forwarded-Host 192.0.2.10;
+ proxy_set_header X-Forwarded-Port 443;
+ proxy_set_header Forwarded "";
+ proxy_set_header CF-Connecting-IP "";
+ proxy_set_header True-Client-IP "";
+ proxy_set_header Upgrade $http_upgrade;
+ proxy_set_header Connection $newapi_conn;
+  proxy_set_header Accept-Encoding "";
+  sub_filter '<head>' '<head><script defer src="/group-options.js"></script><script defer src="/receipts/ui.js"></script>';
+  sub_filter_once on;
+  proxy_pass http://127.0.0.1:13000;
+ }
+}

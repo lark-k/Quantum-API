@@ -1,0 +1,81 @@
+x-ssh-link: &p40
+  image: newapi-p40-ssh:local-1
+  pull_policy: never
+  user: "10245:10245"
+  restart: unless-stopped
+  read_only: true
+  mem_limit: 64m
+  cpus: 0.4
+  pids_limit: 12
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options:
+      max-size: "2m"
+      max-file: "3"
+services:
+  p40-ai01:
+    <<: *p40
+    volumes:
+      - ./p40/ai01/link:/ssh/id:ro
+      - ./p40/ai01/known_hosts:/ssh/known_hosts:ro
+    command:
+      - -F
+      - /dev/null
+      - -NT
+      - -o
+      - IdentitiesOnly=yes
+      - -o
+      - IdentityAgent=none
+      - -o
+      - BatchMode=yes
+      - -o
+      - ExitOnForwardFailure=yes
+      - -o
+      - ConnectTimeout=10
+      - -o
+      - ServerAliveInterval=20
+      - -o
+      - ServerAliveCountMax=3
+      - -o
+      - StrictHostKeyChecking=yes
+      - -o
+      - UserKnownHostsFile=/ssh/known_hosts
+      - -i
+      - /ssh/id
+      - -L
+      - 0.0.0.0:8080:127.0.0.1:18100
+      - newapi-p40@192.0.2.21
+  p40-ai02:
+    <<: *p40
+    volumes:
+      - ./p40/ai02/link:/ssh/id:ro
+      - ./p40/ai02/known_hosts:/ssh/known_hosts:ro
+    command:
+      - -F
+      - /dev/null
+      - -NT
+      - -o
+      - IdentitiesOnly=yes
+      - -o
+      - IdentityAgent=none
+      - -o
+      - BatchMode=yes
+      - -o
+      - ExitOnForwardFailure=yes
+      - -o
+      - ConnectTimeout=10
+      - -o
+      - ServerAliveInterval=20
+      - -o
+      - ServerAliveCountMax=3
+      - -o
+      - StrictHostKeyChecking=yes
+      - -o
+      - UserKnownHostsFile=/ssh/known_hosts
+      - -i
+      - /ssh/id
+      - -L
+      - 0.0.0.0:8080:127.0.0.1:18109
+      - newapi-p40@192.0.2.22

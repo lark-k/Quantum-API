@@ -1,0 +1,22 @@
+[Unit]
+Description=New API OpenAI HTTPS proxy only
+After=docker.service network-online.target
+Wants=docker.service
+[Service]
+DynamicUser=yes
+LoadCredential=config:/opt/newapi-gateway/openai-egress/config
+LoadCredential=proxy.pem:/opt/newapi-gateway/openai-egress/proxy.pem
+ExecStart=/usr/bin/python3 -I /usr/local/lib/newapi-openai-egress.py
+Restart=on-failure
+RestartSec=8
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+LimitCORE=0
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=192.0.2.10/32 172.21.0.0/16
+[Install]
+WantedBy=multi-user.target
