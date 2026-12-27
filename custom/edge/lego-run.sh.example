@@ -1,0 +1,6 @@
+#!/bin/bash
+set -eu
+cd /etc/newapi-edge
+export GOMAXPROCS=1 GOMEMLIMIT=32MiB
+umask 022
+exec ./lego run --server letsencrypt --accept-tos --account-id newapi-edge --domains 192.0.2.10 --key-type EC384 --private-key /etc/newapi-edge/le/edge-tls.key --path /etc/newapi-edge/le --profile shortlived --http --http.webroot /etc/newapi-edge/acme --renew-days 3

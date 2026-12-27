@@ -25,3 +25,15 @@ edge/*.conf
 openai-egress/config
 openai-egress/config.json
 deploy/appdata/
+edge/*_key
+edge/*_key.pub
+edge/known_hosts
+edge/le/
+edge/tls.*
+edge/*.service
+edge/*.timer
+edge/*.sh
+edge/lego
+deploy/p40/**/link
+deploy/p40/**/known_hosts
+openai-egress/*.pem

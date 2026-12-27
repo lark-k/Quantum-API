@@ -1,0 +1,18 @@
+[Unit]
+Description=Local-only SSH link to New API via existing GPU tunnel
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=newapi-edge
+Group=newapi-edge
+ExecStart=/usr/bin/ssh -F /dev/null -N -T -o ClearAllForwardings=no -o ConnectTimeout=10 -o ExitOnForwardFailure=yes -o IdentitiesOnly=yes -o BatchMode=yes -o ServerAliveInterval=20 -o ServerAliveCountMax=3 -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/newapi-edge/known_hosts -i /etc/newapi-edge/link_key -L 127.0.0.1:13000:127.0.0.1:13000 -p 8035 newapi-link@127.0.0.1
+Restart=always
+RestartSec=12
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=yes
+NoNewPrivileges=yes
+MemoryMax=24M
+TasksMax=6
+[Install]
+WantedBy=multi-user.target

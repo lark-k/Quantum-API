@@ -1,0 +1,16 @@
+[Unit]
+Description=Renew New API IP certificate when less than 72 hours remain
+After=network-online.target newapi-edge.service
+Wants=network-online.target
+[Service]
+Type=oneshot
+WorkingDirectory=/etc/newapi-edge
+ExecStart=/etc/newapi-edge/renew.sh
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/etc/newapi-edge
+ProtectHome=true
+NoNewPrivileges=true
+Nice=10
+MemoryMax=76M
+TimeoutStartSec=20min

@@ -1,0 +1,224 @@
+{
+  "checked_at": "2026-12-27T18:01:42+08:00",
+  "release": "v1.0.0-rc.53",
+  "source_commit": "0143253591179419b6a1a374ee8e350018dd6c66",
+  "image": "calciumion/new-api@sha256:23e75ce025da34f2cbb9e5f232fb5ee8db511e01d9ccc600771cf9e2e53cec3f",
+  "auth_guard_sha256": "0dbab015116a18e2e0be76655a1a6f5a861d93c15f4e041a5de9d7f7412d398a",
+  "auth_guard_toolchain": "go1.27.5 linux/arm64 CGO_ENABLED=0",
+  "versions": {
+    "python": "3.12.3",
+    "egress_system_urllib3": "2.0.7",
+    "nginx": "1.16.1",
+    "lego": "5.10.3"
+  },
+  "files": [
+    {
+      "local": "wallet/app.py",
+      "host": "gateway",
+      "remote": "/opt/na-receipts/app.py",
+      "sha256": "eee4e67c4d744cf55ff69d7853b69000db9ab0badeea26d49db92ae0f701d7b4"
+    },
+    {
+      "local": "wallet/prepare.sh",
+      "host": "gateway",
+      "remote": "/opt/newapi-gateway/wallet/prepare.sh",
+      "sha256": "82478bc0a22ef424cacd1fc7b9c50c367f2a3d1c7a070749a1e8836d131dbdd4"
+    },
+    {
+      "local": "wallet/schema.sql",
+      "host": "gateway",
+      "remote": "/opt/newapi-gateway/wallet/schema.sql",
+      "sha256": "dc7c73114b8d88a10c2466e380dcab873b13d01ffd8a5a02277b3031137cfb1a"
+    },
+    {
+      "local": "wallet/na-receipts.service",
+      "host": "gateway",
+      "remote": "/etc/systemd/system/na-receipts.service",
+      "sha256": "dceda7bbaa8bd156a26726fdbf123718cda83cc4c58216acc4b779b0ab434ab1"
+    },
+    {
+      "local": "group-guard/guard.py",
+      "host": "gateway",
+      "remote": "/opt/na-group-check/guard.py",
+      "sha256": "cc31ac8a9bb4db0706afc15a319f416f179874b4c649b75f0598331bac4d9a80"
+    },
+    {
+      "local": "group-guard/na-group-check.service",
+      "host": "gateway",
+      "remote": "/etc/systemd/system/na-group-check.service",
+      "sha256": "f0d8e59bc7016147b559ab25eb1f4eb73c0e3226c0735eda5097c06358ccd54d"
+    },
+    {
+      "local": "openai-egress/openai-egress.py",
+      "host": "gateway",
+      "remote": "/usr/local/lib/newapi-openai-egress.py",
+      "sha256": "5dc80b7bbe0f1e2dab181d4c7e8434b02576cb983bb692ad5277c14e52affbaf"
+    },
+    {
+      "local": "openai-egress/openai-egress.service",
+      "host": "gateway",
+      "remote": "/etc/systemd/system/newapi-openai-egress.service",
+      "sha256": "3da669f32d040cb9eaf41dfcf92c21d8d46664eaeabed0b83985272df9cd24fe"
+    },
+    {
+      "local": "deploy/compose.yaml.example",
+      "host": "gateway",
+      "remote": "/opt/newapi-gateway/compose.yaml",
+      "sha256": "dd62e527f44e520e66edec14c526476cf00c40d54ce500015c97cacdf26eb491"
+    },
+    {
+      "local": "deploy/compose.override.yaml.example",
+      "host": "gateway",
+      "remote": "/opt/newapi-gateway/compose.override.yaml",
+      "sha256": "3df1ba558baca7a6d5bd993424a1c717629a4b37ee57f612e14db39edae41bd7"
+    },
+    {
+      "local": "deploy/p40/build-ssh.sh",
+      "host": "gateway",
+      "remote": "/opt/newapi-gateway/p40/build-ssh.sh",
+      "sha256": "0b64a16af290dbda0afc20bf386fca2ea1b4c5856708f33c84e14312a6f3c606"
+    },
+    {
+      "local": "edge/listener.conf.example",
+      "host": "edge",
+      "remote": "/etc/newapi-edge/listener.conf",
+      "sha256": "2c56580a498b3e536f81f5877807fb2760f9e48e3b3117a139bacbca1b3e974d"
+    },
+    {
+      "local": "frontend/wallet.js",
+      "host": "edge",
+      "remote": "/etc/newapi-edge/receipt-f261c37b283f.js",
+      "sha256": "188c2741f1460df6cfb82f3193f3c3c4fb039674021f4d2536210c69f8596560"
+    },
+    {
+      "local": "frontend/groups.js",
+      "host": "edge",
+      "remote": "/etc/newapi-edge/groups-67ed8bbe80ff.js",
+      "sha256": "67ed8bbe80ff3b851f4220449c9f4ff0d092ef2d732695d5e71d63bdc0f5a0cd"
+    },
+    {
+      "local": "auth-guard/newapi-auth-guard.service",
+      "host": "edge",
+      "remote": "/etc/systemd/system/newapi-auth-guard.service",
+      "sha256": "ce6574bb03af7b08e3bdf615e336a5b22e49ae1905cc18259e30f781d4475264"
+    },
+    {
+      "local": "edge/nginx.conf.example",
+      "host": "edge",
+      "remote": "/etc/newapi-edge/nginx.conf",
+      "sha256": "a9b267763d995fea06dafce767fac785818f2b34884da1227d5b60666cb7f36c"
+    },
+    {
+      "local": "edge/lego-run.sh.example",
+      "host": "edge",
+      "remote": "/etc/newapi-edge/lego-run.sh",
+      "sha256": "3de79c276fa0b0e71a517796183d72d0be805b970eb0fc72825b82f772e93e09"
+    },
+    {
+      "local": "edge/renew.sh.example",
+      "host": "edge",
+      "remote": "/etc/newapi-edge/renew.sh",
+      "sha256": "36a78f3562f90dd06631dc5d060080f89ad6dcb70a1be1cad067b6a12f50bc0d"
+    },
+    {
+      "local": "edge/newapi-link.service.example",
+      "host": "edge",
+      "remote": "/etc/systemd/system/newapi-link.service",
+      "sha256": "cc5249328d044f04efa30a6f300311847259327c0d05d03c8aff47ffe1cb61a0"
+    },
+    {
+      "local": "edge/newapi-receipts-link.service.example",
+      "host": "edge",
+      "remote": "/etc/systemd/system/newapi-receipts-link.service",
+      "sha256": "cf66a10ca0bd58c0472d93678ee7bf74b91d71e0e112d6fc78925136f860ea28"
+    },
+    {
+      "local": "edge/newapi-group-link.service.example",
+      "host": "edge",
+      "remote": "/etc/systemd/system/newapi-group-link.service",
+      "sha256": "f74a07e70389472239c36fea6a6bd989be6a57cc8b1412c94ce5b7fba176b279"
+    },
+    {
+      "local": "edge/newapi-edge.service.example",
+      "host": "edge",
+      "remote": "/etc/systemd/system/newapi-edge.service",
+      "sha256": "3d442c0b41dd6327de8e7d8b06bce5755f29226ac6c01b3764c1d8e9625fca82"
+    },
+    {
+      "local": "edge/newapi-cert.service.example",
+      "host": "edge",
+      "remote": "/etc/systemd/system/newapi-cert.service",
+      "sha256": "0b36dd1b56664556d4968e4ddf8e2b0ff122a3e1c479e079694a84da0437e4bc"
+    },
+    {
+      "local": "edge/newapi-cert.timer.example",
+      "host": "edge",
+      "remote": "/etc/systemd/system/newapi-cert.timer",
+      "sha256": "4b0847424bfa5bac3b5c443f38a9bdc8595e19360571c1206603c675aa247ad0"
+    }
+  ],
+  "local_sha256": {
+    "catalog.json": "fa8756631ee44ad90414d1d726d64069533fdeb6f12d50ddf872f3458c5f7cd4",
+    "requirements.txt": "2a73efa956a8eac9b17e7540911820a238d06ee123a90efd022233f952f85855",
+    "openai-egress/config.example.json": "fe9ea56a5a3b32c2707a2bd5d92ffbda994b3b69936b29a9d942e085cbe620df",
+    "auth-guard/go.mod": "e1ea29b34ab998115671988238193f96304a7d79fa590b163189f66c53164617",
+    "auth-guard/main.go": "5fd14354513d392b34da2e9993a6ab04ef5863129c8da7af69d2366b6edb5ca3",
+    "auth-guard/policy.go": "73d906a088ec8aa2843b3421652081e3142e8165f5d9a40d0b8f02ac8644e1da",
+    "frontend/rc53/68983.98c3cdd15d.js": "8c4216b73fc8f64f71afe837248acee44b93a6442f3e6dc637bfd3c42699143f",
+    "frontend/rc53/8279.711f9b6d48.js": "f8b2bed2d092ced3e4451269ce3de646109b285c8bb4eb66ca61517c59a92146"
+  },
+  "upstream_index_sha256": "e6c305dfbe048e202c831d6de1e04d28aa137129d3e2a631f5f557e7cedfe6e8",
+  "route_count": 54,
+  "public_order": [
+    "Qwen4-35B-A3B-FP8",
+    "gpt-6.3-astra",
+    "Qwen4-35B-A3B-Q4_K_M",
+    "gpt-6.2-sol",
+    "gpt-6.1-terra",
+    "gpt-6-luna",
+    "gpt-6.2-astra",
+    "gpt-6.1-sol",
+    "gpt-6-astra",
+    "gpt-6-sol"
+  ],
+  "tiers_fen": [
+    {
+      "price": 500,
+      "face": 500
+    },
+    {
+      "price": 1000,
+      "face": 1000
+    },
+    {
+      "price": 3000,
+      "face": 3150
+    },
+    {
+      "price": 5000,
+      "face": 5500
+    },
+    {
+      "price": 10000,
+      "face": 11500
+    }
+  ],
+  "openai_models": [
+    "gpt-6-astra",
+    "gpt-6-astra-healthcare",
+    "gpt-6-luna",
+    "gpt-6-luna-healthcare",
+    "gpt-6-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol-healthcare",
+    "gpt-6.1-terra",
+    "gpt-6.1-terra-healthcare",
+    "gpt-6.2-astra",
+    "gpt-6.2-astra-healthcare",
+    "gpt-6.2-sol",
+    "gpt-6.2-sol-healthcare",
+    "gpt-6.3-astra",
+    "gpt-6.3-astra-healthcare"
+  ],
+  "p40_image_id": "sha256:0be735c8a4b09a3b56404fc5f78f7efe049393816422c1a300102148d7964744"
+}

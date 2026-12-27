@@ -1,0 +1,24 @@
+user newapi-edge;
+worker_processes 1;
+pid /run/newapi-edge/nginx.pid;
+error_log stderr warn;
+events { worker_connections 512; }
+http {
+ server_tokens off;
+ access_log off;
+ client_body_temp_path /var/lib/newapi-edge/body;
+ proxy_temp_path /var/lib/newapi-edge/proxy;
+ fastcgi_temp_path /var/lib/newapi-edge/fastcgi;
+ uwsgi_temp_path /var/lib/newapi-edge/uwsgi;
+ scgi_temp_path /var/lib/newapi-edge/scgi;
+ client_max_body_size 16m;
+ client_header_timeout 20s;
+ client_body_timeout 60s;
+ keepalive_timeout 25s;
+ ssl_protocols TLSv1.2 TLSv1.3;
+ ssl_session_cache shared:SSL:1m;
+ ssl_session_tickets off;
+ ssl_certificate /etc/newapi-edge/tls.crt;
+ ssl_certificate_key /etc/newapi-edge/tls.key;
+ include /etc/newapi-edge/listener.conf;
+}

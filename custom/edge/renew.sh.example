@@ -1,0 +1,30 @@
+#!/bin/bash
+set -euo pipefail
+cd /etc/newapi-edge
+exec 9>.cert.lock
+flock -n 9
+cert=le/certificates/192.0.2.10
+if ! openssl x509 -in "$cert.crt" -checkend 259200 -noout >/dev/null 2>&1; then
+ ./lego-run.sh
+fi
+openssl verify -verify_ip 192.0.2.10 -untrusted "$cert.issuer.crt" "$cert.crt"
+openssl x509 -checkend 86400 -noout -in "$cert.crt"
+cmp <(openssl pkey -in "$cert.key" -pubout) <(openssl x509 -in "$cert.crt" -noout -pubkey)
+if cmp -s "$cert.crt" tls.crt && cmp -s "$cert.key" tls.key; then
+ echo 'Installed certificate is current'
+ exit 0
+fi
+umask 077
+cp -p tls.crt tls.crt.prev
+cp -p tls.key tls.key.prev
+install -m 0600 "$cert.crt" tls.crt.next
+install -m 0600 "$cert.key" tls.key.next
+mv -f tls.key.next tls.key
+mv -f tls.crt.next tls.crt
+if /usr/sbin/nginx -t -c /etc/newapi-edge/nginx.conf && systemctl reload newapi-edge; then
+ rm -f tls.crt.prev tls.key.prev
+else
+ mv -f tls.key.prev tls.key
+ mv -f tls.crt.prev tls.crt
+ exit 1
+fi

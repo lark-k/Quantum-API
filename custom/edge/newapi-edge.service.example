@@ -1,0 +1,20 @@
+[Unit]
+Description=New API dedicated HTTPS reverse proxy
+After=network.target
+[Service]
+Type=simple
+RuntimeDirectory=newapi-edge
+ExecStartPre=/usr/sbin/nginx -t -c /etc/newapi-edge/nginx.conf
+ExecStart=/usr/sbin/nginx -c /etc/newapi-edge/nginx.conf -g 'daemon off;'
+ExecReload=/bin/kill -HUP $MAINPID
+KillSignal=SIGQUIT
+Restart=on-failure
+RestartSec=8
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes
+NoNewPrivileges=true
+MemoryMax=36M
+TasksMax=10
+[Install]
+WantedBy=multi-user.target
