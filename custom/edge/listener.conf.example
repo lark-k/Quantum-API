@@ -155,7 +155,7 @@ server {
   proxy_pass http://127.0.0.1:$group_port;
  }
  location = /group-options.js {
-  alias /etc/newapi-edge/groups-67ed8bbe80ff.js;
+  alias /etc/newapi-edge/groups-05cceb9b6bf6.js;
   default_type application/javascript;
   expires -1;
  }

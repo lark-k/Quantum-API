@@ -82,8 +82,8 @@
       "Qwen/Qwen3-235B-A22B-Instruct-2507": 0.3,
       "Qwen/Qwen3-235B-A22B-Thinking-2507": 0.6,
       "Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8": 0.8,
-      "Qwen4-35B-A3B-FP8": 0.0547945205479452,
-      "Qwen4-35B-A3B-Q4_K_M": 0.0273972602739726,
+      "Qwen4-35B-A3B-FP8": 0.06575342465753424,
+      "Qwen4-35B-A3B-Q4_K_M": 0.03287671232876712,
       "SparkDesk-v1.1": 1.2858,
       "SparkDesk-v2.1": 1.2858,
       "SparkDesk-v3.1": 1.2858,
@@ -499,21 +499,21 @@
       "gpt-6.3-astra-healthcare": "tiered_expr"
     },
     "billing_setting.billing_expr": {
-      "gpt-6-astra": "len <= 272000 ? tier(\"standard\", p * 10 + c * 50 + cr * 1 + cc * 12.5 + cc12h * 25) : tier(\"long_context\", p * 20 + c * 75 + cr * 2 + cc * 25 + cc12h * 50)",
-      "gpt-6-astra-healthcare": "len <= 272000 ? tier(\"standard\", p * 10 + c * 50 + cr * 1) : tier(\"long_context\", p * 20 + c * 75 + cr * 2)",
-      "gpt-6-luna": "len <= 272000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125 + cc12h * 0.25) : tier(\"long_context\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25 + cc12h * 0.5)",
-      "gpt-6-luna-healthcare": "len <= 272000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125 + cc12h * 0.25) : tier(\"long_context\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25 + cc12h * 0.5)",
-      "gpt-6-sol": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.4 + cc * 5 + cc12h * 10)",
-      "gpt-6.1-sol": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
-      "gpt-6.1-sol-healthcare": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2)",
-      "gpt-6.1-terra": "len <= 272000 ? tier(\"standard\", p * 1 + c * 5 + cr * 0.05 + cc * 1.25 + cc12h * 2.5) : tier(\"long_context\", p * 2 + c * 7.5 + cr * 0.1 + cc * 2.5 + cc12h * 5)",
-      "gpt-6.1-terra-healthcare": "len <= 272000 ? tier(\"standard\", p * 1 + c * 5 + cr * 0.05 + cc * 1.25 + cc12h * 2.5) : tier(\"long_context\", p * 2 + c * 7.5 + cr * 0.1 + cc * 2.5 + cc12h * 5)",
-      "gpt-6.2-astra": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
-      "gpt-6.2-astra-healthcare": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
-      "gpt-6.2-sol": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
-      "gpt-6.2-sol-healthcare": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
-      "gpt-6.3-astra": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
-      "gpt-6.3-astra-healthcare": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)"
+      "gpt-6-astra": "len <= 272000 ? tier(\"standard\", p * 12 + c * 60 + cr * 1.2 + cc * 15 + cc12h * 30) : tier(\"long_context\", p * 24 + c * 90 + cr * 2.4 + cc * 30 + cc12h * 60)",
+      "gpt-6-astra-healthcare": "len <= 272000 ? tier(\"standard\", p * 12 + c * 60 + cr * 1.2) : tier(\"long_context\", p * 24 + c * 90 + cr * 2.4)",
+      "gpt-6-luna": "len <= 272000 ? tier(\"standard\", p * 0.12 + c * 0.6 + cr * 0.012 + cc * 0.15 + cc12h * 0.3) : tier(\"long_context\", p * 0.24 + c * 0.9 + cr * 0.024 + cc * 0.3 + cc12h * 0.6)",
+      "gpt-6-luna-healthcare": "len <= 272000 ? tier(\"standard\", p * 0.12 + c * 0.6 + cr * 0.012 + cc * 0.15 + cc12h * 0.3) : tier(\"long_context\", p * 0.24 + c * 0.9 + cr * 0.024 + cc * 0.3 + cc12h * 0.6)",
+      "gpt-6-sol": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.24 + cc * 3 + cc12h * 6) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.48 + cc * 6 + cc12h * 12)",
+      "gpt-6.1-sol": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.12 + cc * 3 + cc12h * 6) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.24 + cc * 6 + cc12h * 12)",
+      "gpt-6.1-sol-healthcare": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.12) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.24)",
+      "gpt-6.1-terra": "len <= 272000 ? tier(\"standard\", p * 1.2 + c * 6 + cr * 0.06 + cc * 1.5 + cc12h * 3) : tier(\"long_context\", p * 2.4 + c * 9 + cr * 0.12 + cc * 3 + cc12h * 6)",
+      "gpt-6.1-terra-healthcare": "len <= 272000 ? tier(\"standard\", p * 1.2 + c * 6 + cr * 0.06 + cc * 1.5 + cc12h * 3) : tier(\"long_context\", p * 2.4 + c * 9 + cr * 0.12 + cc * 3 + cc12h * 6)",
+      "gpt-6.2-astra": "len <= 272000 ? tier(\"standard\", p * 9.6 + c * 48 + cr * 0.48 + cc * 12 + cc12h * 24) : tier(\"long_context\", p * 19.2 + c * 72 + cr * 0.96 + cc * 24 + cc12h * 48)",
+      "gpt-6.2-astra-healthcare": "len <= 272000 ? tier(\"standard\", p * 9.6 + c * 48 + cr * 0.48 + cc * 12 + cc12h * 24) : tier(\"long_context\", p * 19.2 + c * 72 + cr * 0.96 + cc * 24 + cc12h * 48)",
+      "gpt-6.2-sol": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.12 + cc * 3 + cc12h * 6) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.24 + cc * 6 + cc12h * 12)",
+      "gpt-6.2-sol-healthcare": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.12 + cc * 3 + cc12h * 6) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.24 + cc * 6 + cc12h * 12)",
+      "gpt-6.3-astra": "len <= 272000 ? tier(\"standard\", p * 9.6 + c * 48 + cr * 0.48 + cc * 12 + cc12h * 24) : tier(\"long_context\", p * 19.2 + c * 72 + cr * 0.96 + cc * 24 + cc12h * 48)",
+      "gpt-6.3-astra-healthcare": "len <= 272000 ? tier(\"standard\", p * 9.6 + c * 48 + cr * 0.48 + cc * 12 + cc12h * 24) : tier(\"long_context\", p * 19.2 + c * 72 + cr * 0.96 + cc * 24 + cc12h * 48)"
     },
     "ServerAddress": "https://192.0.2.10",
     "passkey.origins": "http://localhost:3000,https://192.0.2.10",
@@ -674,7 +674,7 @@
       "tags": "平台推荐,本地部署",
       "vendor_id": 1,
       "quota_type": 0,
-      "model_ratio": 0.0547945205479452,
+      "model_ratio": 0.06575342465753424,
       "model_price": 0,
       "owner_by": "",
       "completion_ratio": 6,
@@ -708,7 +708,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 9.6 + c * 48 + cr * 0.48 + cc * 12 + cc12h * 24) : tier(\"long_context\", p * 19.2 + c * 72 + cr * 0.96 + cc * 24 + cc12h * 48)",
       "ordinary_pricing": true
     },
     {
@@ -717,7 +717,7 @@
       "tags": "经济实惠,本地部署",
       "vendor_id": 1,
       "quota_type": 0,
-      "model_ratio": 0.0273972602739726,
+      "model_ratio": 0.03287671232876712,
       "model_price": 0,
       "owner_by": "",
       "completion_ratio": 6,
@@ -751,7 +751,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.12 + cc * 3 + cc12h * 6) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.24 + cc * 6 + cc12h * 12)",
       "ordinary_pricing": true
     },
     {
@@ -774,7 +774,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 1 + c * 5 + cr * 0.05 + cc * 1.25 + cc12h * 2.5) : tier(\"long_context\", p * 2 + c * 7.5 + cr * 0.1 + cc * 2.5 + cc12h * 5)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 1.2 + c * 6 + cr * 0.06 + cc * 1.5 + cc12h * 3) : tier(\"long_context\", p * 2.4 + c * 9 + cr * 0.12 + cc * 3 + cc12h * 6)",
       "ordinary_pricing": true
     },
     {
@@ -797,7 +797,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125 + cc12h * 0.25) : tier(\"long_context\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25 + cc12h * 0.5)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 0.12 + c * 0.6 + cr * 0.012 + cc * 0.15 + cc12h * 0.3) : tier(\"long_context\", p * 0.24 + c * 0.9 + cr * 0.024 + cc * 0.3 + cc12h * 0.6)",
       "ordinary_pricing": true
     },
     {
@@ -818,7 +818,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 9.6 + c * 48 + cr * 0.48 + cc * 12 + cc12h * 24) : tier(\"long_context\", p * 19.2 + c * 72 + cr * 0.96 + cc * 24 + cc12h * 48)",
       "ordinary_pricing": true
     },
     {
@@ -839,7 +839,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.12 + cc * 3 + cc12h * 6) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.24 + cc * 6 + cc12h * 12)",
       "ordinary_pricing": true
     },
     {
@@ -860,7 +860,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 10 + c * 50 + cr * 1 + cc * 12.5 + cc12h * 25) : tier(\"long_context\", p * 20 + c * 75 + cr * 2 + cc * 25 + cc12h * 50)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 12 + c * 60 + cr * 1.2 + cc * 15 + cc12h * 30) : tier(\"long_context\", p * 24 + c * 90 + cr * 2.4 + cc * 30 + cc12h * 60)",
       "ordinary_pricing": true
     },
     {
@@ -881,7 +881,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.2 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.4 + cc * 5 + cc12h * 10)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.24 + cc * 3 + cc12h * 6) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.48 + cc * 6 + cc12h * 12)",
       "ordinary_pricing": true
     },
     {
@@ -901,7 +901,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 9.6 + c * 48 + cr * 0.48 + cc * 12 + cc12h * 24) : tier(\"long_context\", p * 19.2 + c * 72 + cr * 0.96 + cc * 24 + cc12h * 48)",
       "ordinary_pricing": true
     },
     {
@@ -921,8 +921,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 8 + c * 40 + cr * 0.4 + cc * 10 + cc12h * 20) : tier(\"long_context\", p * 16 + c * 60 + cr * 0.8 + cc * 20 + cc12h * 40)",
-      "pricing_version": "5a90f2b86c08bd983a9a2e6d66c255f4eaef9c4bc934386d2b6ae84ef0ff1f1f",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 9.6 + c * 48 + cr * 0.48 + cc * 12 + cc12h * 24) : tier(\"long_context\", p * 19.2 + c * 72 + cr * 0.96 + cc * 24 + cc12h * 48)",
       "ordinary_pricing": true
     },
     {
@@ -942,7 +941,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1 + cc * 2.5 + cc12h * 5) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2 + cc * 5 + cc12h * 10)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.12 + cc * 3 + cc12h * 6) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.24 + cc * 6 + cc12h * 12)",
       "ordinary_pricing": true
     },
     {
@@ -962,7 +961,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2 + c * 10 + cr * 0.1) : tier(\"long_context\", p * 4 + c * 15 + cr * 0.2)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 2.4 + c * 12 + cr * 0.12) : tier(\"long_context\", p * 4.8 + c * 18 + cr * 0.24)",
       "ordinary_pricing": true
     },
     {
@@ -982,7 +981,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 1 + c * 5 + cr * 0.05 + cc * 1.25 + cc12h * 2.5) : tier(\"long_context\", p * 2 + c * 7.5 + cr * 0.1 + cc * 2.5 + cc12h * 5)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 1.2 + c * 6 + cr * 0.06 + cc * 1.5 + cc12h * 3) : tier(\"long_context\", p * 2.4 + c * 9 + cr * 0.12 + cc * 3 + cc12h * 6)",
       "ordinary_pricing": true
     },
     {
@@ -1002,7 +1001,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 10 + c * 50 + cr * 1) : tier(\"long_context\", p * 20 + c * 75 + cr * 2)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 12 + c * 60 + cr * 1.2) : tier(\"long_context\", p * 24 + c * 90 + cr * 2.4)",
       "ordinary_pricing": true
     },
     {
@@ -1022,7 +1021,7 @@
         "openai"
       ],
       "billing_mode": "tiered_expr",
-      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 0.1 + c * 0.5 + cr * 0.01 + cc * 0.125 + cc12h * 0.25) : tier(\"long_context\", p * 0.2 + c * 0.75 + cr * 0.02 + cc * 0.25 + cc12h * 0.5)",
+      "billing_expr": "len <= 272000 ? tier(\"standard\", p * 0.12 + c * 0.6 + cr * 0.012 + cc * 0.15 + cc12h * 0.3) : tier(\"long_context\", p * 0.24 + c * 0.9 + cr * 0.024 + cc * 0.3 + cc12h * 0.6)",
       "ordinary_pricing": true
     }
   ],

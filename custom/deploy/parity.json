@@ -82,7 +82,7 @@
       "local": "edge/listener.conf.example",
       "host": "edge",
       "remote": "/etc/newapi-edge/listener.conf",
-      "sha256": "2c56580a498b3e536f81f5877807fb2760f9e48e3b3117a139bacbca1b3e974d"
+      "sha256": "b31e9e358402244fee250d4dd765223a8d6bb537725b323c3a1849c28b2d8a99"
     },
     {
       "local": "frontend/wallet.js",
@@ -93,8 +93,8 @@
     {
       "local": "frontend/groups.js",
       "host": "edge",
-      "remote": "/etc/newapi-edge/groups-67ed8bbe80ff.js",
-      "sha256": "67ed8bbe80ff3b851f4220449c9f4ff0d092ef2d732695d5e71d63bdc0f5a0cd"
+      "remote": "/etc/newapi-edge/groups-05cceb9b6bf6.js",
+      "sha256": "05cceb9b6bf6cf767934d770bc94bbe5fcaefd6bbf8622e6d240609e8c8ff2bd"
     },
     {
       "local": "auth-guard/newapi-auth-guard.service",
@@ -158,7 +158,7 @@
     }
   ],
   "local_sha256": {
-    "catalog.json": "fa8756631ee44ad90414d1d726d64069533fdeb6f12d50ddf872f3458c5f7cd4",
+    "catalog.json": "979b73e30f31dfbfff7c37fb61dc18c035f03b068fbb2e30fa3c752ff073cd04",
     "requirements.txt": "2a73efa956a8eac9b17e7540911820a238d06ee123a90efd022233f952f85855",
     "openai-egress/config.example.json": "fe9ea56a5a3b32c2707a2bd5d92ffbda994b3b69936b29a9d942e085cbe620df",
     "auth-guard/go.mod": "e1ea29b34ab998115671988238193f96304a7d79fa590b163189f66c53164617",
@@ -221,5 +221,6 @@
     "gpt-6.3-astra-healthcare"
   ],
   "p40_image_id": "sha256:0be735c8a4b09a3b56404fc5f78f7efe049393816422c1a300102148d7964744",
-  "sanitized_index_sha256": "4148ef2a70082d3ff537b96791e6ea8a0af18c242af25a4ca58cced46d531e6a"
+  "sanitized_index_sha256": "4148ef2a70082d3ff537b96791e6ea8a0af18c242af25a4ca58cced46d531e6a",
+  "pricing_checked_at": "2026-12-27T23:50:32+08:00"
 }
