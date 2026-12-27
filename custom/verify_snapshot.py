@@ -26,7 +26,8 @@ def git(*args):
 # path, mode and object ID, and check the working tree for unstaged edits.
 upstream = ["--", ".", ":(exclude)custom", ":(exclude)QUANTUM.md"]
 entries = git("ls-files", "-s", "-z", *upstream)
-compare("upstream files or modes", sha256(entries).hexdigest(), snapshot["upstream_index_sha256"])
+# The reviewed index differs from the release only in a masking example and its test.
+compare("source files or modes", sha256(entries).hexdigest(), snapshot["sanitized_index_sha256"])
 compare("unstaged upstream files", git("diff", "--name-only", "-z", *upstream), b"")
 for entry in snapshot["files"]:
     path = base / entry["local"]

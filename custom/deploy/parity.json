@@ -220,5 +220,6 @@
     "gpt-6.3-astra",
     "gpt-6.3-astra-healthcare"
   ],
-  "p40_image_id": "sha256:0be735c8a4b09a3b56404fc5f78f7efe049393816422c1a300102148d7964744"
+  "p40_image_id": "sha256:0be735c8a4b09a3b56404fc5f78f7efe049393816422c1a300102148d7964744",
+  "sanitized_index_sha256": "4148ef2a70082d3ff537b96791e6ea8a0af18c242af25a4ca58cced46d531e6a"
 }
